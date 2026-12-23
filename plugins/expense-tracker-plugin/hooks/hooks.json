@@ -1,0 +1,35 @@
+{
+    "hooks": {
+        "Notification": [
+            {
+            "hooks": [
+                {
+                    "type": "command",
+                    "command": "\"$CLAUDE_PLUGIN_ROOT\"/bin/notify.sh"
+                }
+            ]
+        }
+        ],
+        "PreToolUse": [
+            {
+                "matcher": "Edit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "\"$CLAUDE_PLUGIN_ROOT\"/bin/protect-files.sh"
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                         "command": "cd \"$CLAUDE_PLUGIN_ROOT\" && npm run lint -- --fix"
+                    }
+                ]
+            }
+        ]
+    }
+}
